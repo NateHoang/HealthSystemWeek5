@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Week 5.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="week-5">Week 5</h1>
+<h2 id="page-1">Page 1</h2>
+<ol>
+<li>Hello, I’m Valerie Phillips, the director of the Office of Research and Community Engagement, California Northstate University, College of Dental Medicine. Welcome to this presentation where we will discuss the more common methods of payment of oral health care in the United States.</li>
+</ol>
+<h2 id="page-2">Page 2</h2>
+<ol>
+<li>In the US, citizens spend more on healthcare than any other industrialized country. We have a “pluralistic” system. Which just means that we have more than one system.</li>
+<li>We have two major systems for paying for health care costs, private payment and public payment. We will touch on the more common subcategories of the two of these two systems.</li>
+</ol>
+<h2 id="page-3">Page 3</h2>
+<ol>
+<li>First, we look at private money to pay for oral health care. The term private refers to any money that is used to pay for heath care that is not government money, or public money that has been collected through taxation.</li>
+</ol>
+<h2 id="page-4">Page 4</h2>
+<ol>
+<li>We start our conversation about private payment of oral health care services discussing the Fee-for-service model. This is the most traditional model. In this model the dentist provides a service (treatment, or the procedure) and the patient pays the provider for that service. Providers are paid a fee for each service performed. For example, a patient presents for a dental filing. The radiographs, the exam, and the restoration are separate services with separate fees. During a “check up” appointment, the patient is billed for radiographs, and exam and a dental cleaning, and each of these are separate fees.</li>
+<li>The dentist can set his or her fees as they desire, but typically will set them according to the average fees in their geographical area.</li>
+</ol>
+<h2 id="page-5">Page 5</h2>
+<ol>
+<li>One of the most common ways for dental services to be paid is with the help of dental insurance. There are several types of dental insurance plans used to help a patient pay for dental procedures. We are only briefly discussing the more commonly utilized types of plans. They can get very complicated and the goal in this module is just to introduce you to the major differences between them.</li>
+<li>If a dentist decides to accept insurance, then he or she enters into a contract with the insurance provider. The plan administrator decides the fees for each procedure provided. The dentist must accept the fees the plan sets. In this type of plan the patient will be responsible to pay the portion of the expenses that the plan does not cover. Typically, this may be a deductible and about 20% of the fees.</li>
+</ol>
+<h2 id="page-6">Page 6</h2>
+<ol>
+<li>Insurance plan administrators set their fees based on what’s called UCR, or usual, customary and reasonable fees.</li>
+<li>Insurance companies create a UCR fee for each dental procedure by evaluating all of the claims that have been submitted for each specific service within a particular geographic area.</li>
+<li>• The usual fee is the fee that is most often charged for a service.</li>
+<li>• The customary fee refers to a range of fees charged by dentists in the same geographical area for the same service.</li>
+<li>• And the reasonable fee is a fee which meets both these criteria and is therefore considered justifiable.</li>
+<li>Once the insurance claim has been submitted by the patient or, more commonly, by the dental office, it is processed and then the plan pays the dentist about 80% of the UCR for each procedure. The dental office will then collect the remaining 20% from the patient. But remember, the dentist is only reimbursed 80% of the UCR set by the insurance plan and can only charge the patient 20% of the UCR.</li>
+</ol>
+<h2 id="page-7">Page 7</h2>
+<ol>
+<li>There are other types of insurance plans. The previous slides we discussed the traditional dental plan. Now we are looking at the PPO, which stands for Preferred Provider Organization.</li>
+<li>With a dental PPO insurance plan, the contracted dentist/provider is put into a network or “organization” of participating providers.</li>
+<li>Patients, called “members” are encouraged to use providers within that network in order to receive some cost savings. In other words, the patient would pay less (or get a discount) if they go to a dentist in the network compared to going to a dentist who is not in the network.</li>
+<li>The contracted dentist in the network agrees to be reimbursed at a lower-than-average fee for services. Remember we discussed the UCR? Well in a PPO, the provider accepts lower than UCR fee reimbursement.</li>
+</ol>
+<h2 id="page-8">Page 8</h2>
+<ol>
+<li>Is dental insurance actually “insurance”?</li>
+<li>Many people are confused by this as it is usually called “dental insurance”. However, it would be more accurate to describe dental insurance as dental benefits that provide the patient with a discount.</li>
+<li>Insurance was originally created to reimburse a person or a company for an unexpected loss. With car insurance, a person pays a premium on a regular interval, and in the event of an accident, the policy reimburses the policy holder for the damage.</li>
+<li>Health benefits and dental benefits are different.</li>
+<li>As above, dental “insurance” is not actually insurance the way most other “insurance” plans are organized. It is really a “defined benefit program” with specific rules about what is covered, what fees are paid, and a maximum amount of annual payment.</li>
+</ol>
+<h2 id="page-9">Page 9</h2>
+<ol>
+<li>Capitation is another form of dental care payment. This model is commonly used HMO plans. HMO stands for Health Maintenance Organization. In the case of dentistry DHMO.</li>
+<li>A dentist who is under contract with an HMO is paid for services using “capitation”. In this model, the Provider receives payment for each patient assigned to them each month whether the patient seeks care or not.</li>
+<li>For example:</li>
+<li>Provider receives $50 per member each month. This is often referred to as a PMPM or per-member-per-month payment. If the provider is assigned 500 patients, the provider will receive $25,000 each month. With capitation, the provider is guaranteed that income whether they see patients from the plan or not.</li>
+</ol>
+<h2 id="page-10">Page 10</h2>
+<ol>
+<li>The “encounter” fee is just like it sounds. The provider is paid a fee for each encounter, or each visit, no matter what services are provided. Whether the dentist performs and exam and radiographs, or if he/she performs 3 restorations, the fee for that “encounter” is the same.</li>
+<li>This method of reimbursement is common in community clinics and Federally Qualified Health Centers (FQHCs).</li>
+<li>Providers using the encounter fee model may reduce the amount of services rendered to one patient at each encounter. This will allow the provider to see more patients in one day and increase production amounts. This can be an inconvenience to the patient as several appointments may be necessary to complete treatment.</li>
+</ol>
+<h2 id="page-11">Page 11</h2>
+<ol>
+<li>Many employers offer Medical Savings Accounts, or Health Savings Accounts for their employees. There is a tax advantage to participating in the MSA or FSA for the employee. Money set aside in a person’s MSA or HSA is pretax money. This benefits the patient because there is more money to pay for medical and dental expenses compared to if the person got paid their salary, paid taxes and then paid for medical expenses. The employee can use the funds that accumulate in that account for uncovered medical or dental expenses.</li>
+<li>Many patients will use these accounts to pay for dental care that their dental benefits will not allow payment for such as aesthetic procedures or for paying for their portion of a procedure that wasn’t covered in full by their benefit plan.</li>
+</ol>
+<h2 id="page-12">Page 12</h2>
+<ol>
+<li>Another way that dental procedures can be paid for is through bartering. This may sound like an old and outdated method, but it still exists today, and it is legal. Bartering for services between a dentist and a patient can be beneficial for both parties. However, the IRS does have rules for this. According to the IRS, when a barter exchange involves something an individual would normally get paid in cash for, it is regarded as taxable income. Both parties associated with the barter must report the fair market price as expense and income in the year it was received.</li>
+</ol>
+<h2 id="page-13">Page 13</h2>
+<ol>
+<li>There are a couple other methods for paying for dental care that should be mentioned. The patient will simply pay out of pocket for the rendered care, usually after the care is complete.</li>
+<li>Many dental offices will offer payment plans to their patients who are self-pay. This can help the patient who cannot afford a large payment at one time. The dentist will often set up this plan prior to agreeing to do the dental work.</li>
+<li>And finally, the patient can apply for a dental credit card. The provider is paid in full for the care, and then the patient will pay the credit company. These companies offer 0% interest for a year, and if it’s not paid in full by the end of that year, all the interest is attached.</li>
+</ol>
+<h2 id="page-14">Page 14</h2>
+<ol>
+<li>Next, we will talk about public money used for paying for oral health care expenses. Public money is money that comes from the federal or state government. This is money that has been collected through taxes.</li>
+</ol>
+<h2 id="page-15">Page 15</h2>
+<ol>
+<li>One form of public payment is a block grant. A block grant is money that comes form the federal government to the state government and is ear marked for specific programs. The state has the authority to spend the money on the programs as the state determines. There is very little oversight by the federal government. Individual states can decide eligibility requirements for their programs.</li>
+<li>Block Grants are money that is set aside each year by the president and congress. This money is mostly used for preventive programs and services and largely intended for children and pregnant women.</li>
+</ol>
+<h2 id="page-16">Page 16</h2>
+<ol>
+<li>Medicaid, not to be confused with Medicare, is part of the social security act and was signed into law in 1965.</li>
+<li>In the Medicaid program, the federal government sets some of the overall rules but they do not administer the program. Each state is allowed to decide on eligibility requirements for receiving dental benefits through Medicaid. States are not required to offer dental benefits to adults, but they are required to provide benefits for eligible children. Less than half the states provide comprehensive dental services for low-income adults. Many only allow coverage for adults who present to the emergency room with dental pain in an emergency. The federal government pays the state a set percent of the expenses the state incurs in their Medicaid programs.</li>
+</ol>
+<h2 id="page-17">Page 17</h2>
+<ol>
+<li>As was mentioned, we don't want to confused Medicaid and Medicare.</li>
+<li>These programs differ in who they serve. Medicare covers medical expenses for our citizens 65 and older and people with disabilities. Medicare does not pay for dental coverage for its beneficiaries. In rare cases Medicare may pay dental procedures that were part of an injury the person suffered or if a patient has to have teeth extractions as part of cancer treatment. Regular preventive or restorative procedures are not provided to the elderly who are receiving Medicare benefits just when they may need them the most.</li>
+<li>Medicare is a completely federal program. Benefits, eligibility, billing and payments are all handled by the federal government. In contrast, Medicaid is a joint state and federal program, where the state sets up and administers the benefits, eligibility, billing and payment system.</li>
+</ol>
+<h2 id="page-18">Page 18</h2>
+<ol>
+<li>The Children’s Health Insurance Program, or CHIP is a joint state and federally funded program that provides free or very low-cost health and dental benefits for children in low-income families. These are the families that do not qualify for Medicaid coverage because family income is too high. However, they can’t afford coverage any other way, and maybe the parent’s employer does not provide health coverage. CHIP ensures that all children have medical AND dental coverage even if the family makes too much money to qualify for Medicaid. Each state administers these programs differently, and may have different names for the plans, but they are all subsidized with federal money.</li>
+<li>Originally CHIP did not include benefits for dental for children, some states did, but it was not mandatory. CHIPRA, or the Children’s Health Insurance Program Reauthorization Act, was signed into law in 2009 by President Obama and made it mandatory for states to provide dental care to children covered with CHIP to receive dental benefits.</li>
+</ol>
+<h2 id="page-19">Page 19</h2>
+<ol>
+<li>When the Affordable care Act was passed into law, it provided state-based insurance exchanges. On these exchanges consumers and small businesses can shop for health and dental care benefit plans that are subsidized by the federal government. The amount of the subsidy is determined by family income. In California, this exchange is called Covered California. The states are subsidized by the federal government to keep costs down for consumers.</li>
+</ol>
+<h2 id="page-20">Page 20</h2>
+<ol>
+<li>The ACA had resulted in more Americans with health benefits than ever before. As seem in this slide, there were 25.5 million uninsured individuals 2022 compared to 46.5 million in 2010.</li>
+</ol>
+<h2 id="page-21">Page 21</h2>
+<ol>
+<li>The significant decrease in the uninsured rate is even easier to visualize as a percent of the population. It dropped from 17.8% in 2010 to 9.6% in 2022.</li>
+</ol>
+<h2 id="page-22">Page 22</h2>
+<ol>
+<li>You can also see that the results are similar in California with the long-term uninsured rate, uninsured for a year or longer, dropping from 12.5% in 2013 to 4.5% in 2022. As you will see in few minutes, the uninsured rate for oral health services is much higher than this data, which is for general health services.</li>
+</ol>
+<h2 id="page-23">Page 23</h2>
+<ol>
+<li>A few more programs that should be mentioned are the Public Health Service, the Indian Health Service, the Department of Veterans Affairs, and the Military. Each of these are Federal agencies that provide free or reduced cost dental care for certain members of the population. These examples aren’t actual payment systems, as the previous slides have presented. However, they should be mentioned because the federal government does pay for these services through taxation.</li>
+</ol>
+<h2 id="page-24">Page 24</h2>
+<ol>
+<li>Each of these agencies receives federal money from the US budget each year.</li>
+<li>The Public Health Service originated in 1798 and is organized along the military model. It is lead by the Surgeon General of the United States, currently Dr. Vivek Murthy. The Surgeon General is considered America’s doctor. The PHS provides dental care through other agencies, such as the Federal Bureau of Prisons.</li>
+<li>The U.S. Army, Navy, and Air Force all have dental divisions. Active-duty military personnel are eligible for dental benefits through TRICARE insurance. Most of the dental care is provided to active-duty personnel at military dental clinics.</li>
+<li>Established in 1955 the IHS provides many different services for federally recognized American Indians and Alaskan Natives. Among those services is dental care. Native Americans do not pay for dental care at these clinics.</li>
+</ol>
+<h2 id="page-25">Page 25</h2>
+<ol>
+<li>This figure shows the departments and agencies of the Department of Health and Human services. The Department of Health and Human Services is the division of the federal government that is tasked with the health and well being of Americans. You can find many agencies and programs mentioned in our presentation somewhere on this graphic, and others fall within these divisions. The primary purpose of the federal government in public health is to provide infrastructure, research, surveillance and funding for programs that are then carried out at the state and local level.</li>
+</ol>
+<h2 id="page-26">Page 26</h2>
+<ol>
+<li>So far, we have been talking about how dentists and other dental care providers are paid for providing dental services. There is one more topic we need to cover related to payment for dental services. That is to provide some data and understanding about who is paying for dental care and through what funding mechanisms.</li>
+<li>This chart shows the actual and projected total payments for dental services from various funding sources. The blue line at the top is total payment which is expected to reach $267 billion by 2032. That is a lot of money!</li>
+<li>The other lines show how this total is divided among other funding sources. $108 billion is expected to come from private insurance (dental benefit plans), $103 billion from out-of-pocket expenses, and $42 billion from public sources of payment.</li>
+</ol>
+<h2 id="page-27">Page 27</h2>
+<ol>
+<li>Another way, and maybe more useful way to look at this data is by the percentage contribution of the various sources of payment. What we see is that, since at least 2020, the contribution to the national dental expenditures total from private insurance (commercial dental benefit programs) is expected to drop to about 41% by 2032.</li>
+<li>The contribution of out-of-pocket payments is also expected to drop 39% in 2032.</li>
+<li>And finally, and maybe the most important data in terms of understanding the changing dental marketplace, is that the contribution of public payments has been increasing and is expected to be about 16% of the total by 2032. Although it still represents a fairly small part of the total it is noteworthy that it is the only payment segment that is growing.</li>
+</ol>
+<h2 id="page-28">Page 28</h2>
+<ol>
+<li>In this presentation we have covered the two major systems to pay for oral health care that exist in the US.</li>
+<li>In short, dental care is either paid for by the patient, the patient's insurance benefits, and those benefits can come in a variety of forms, or dental care is paid for by public money that comes to the state from federal sources.</li>
+<li>This has been a very brief introduction to these methods, and they all include many more intricacies that just can’t be covered in this presentation. You will learn about these in more depth later in your dental education.</li>
+<li>Thank you for watching and listening.</li>
+</ol>
+
+</body>
+</html>
